@@ -1,4 +1,4 @@
-This is a demonstration of using midPoint dockerization for TIER environment in a broader context. It is a work in progress.
+This is a demonstration of using midPoint dockerization for TIER environment in a broader context. It is a work in progress. Modified to support the TAP Workbench
 
 # Building and execution
 ```
