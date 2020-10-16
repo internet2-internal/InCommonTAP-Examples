@@ -1,6 +1,9 @@
 version: "3.3"
 
 services:
+
+  # Build and configure Grouper daemon
+
   grouper_daemon:
     build: ./grouper_daemon/
     command: bash -c "while ! curl -s grouper_data:3306 > /dev/null; do echo waiting for mysql on grouper_data to start; sleep 3; done; while ! curl -s ldap://directory:389 > /dev/null; do echo waiting for ldap on directory to start; sleep 3; done; exec daemon"
@@ -34,6 +37,8 @@ services:
      - type: bind
        source: ./configs-and-secrets/grouper/application/grouper.client.properties
        target: /opt/grouper/conf/grouper.client.properties
+
+  # Build and configure Grouper UI
 
   grouper_ui:
     build: ./grouper_ui/
@@ -87,6 +92,8 @@ services:
        source: ./configs-and-secrets/grouper/httpd/host-cert.pem
        target: /etc/pki/tls/certs/cachain.pem
 
+  # Build and configure Grouper Web Services
+
   grouper_ws:
     build: ./grouper_ws/
     command: bash -c "while ! curl -s grouper_data:3306 > /dev/null; do echo waiting for mysql to start; sleep 3; done; while ! curl -s ldap://directory:389 > /dev/null; do echo waiting for ldap to start; sleep 3; done; exec ws"
@@ -130,6 +137,8 @@ services:
        source: ./configs-and-secrets/grouper/httpd/host-cert.pem
        target: /etc/pki/tls/certs/cachain.pem
 
+  # Build and configure Grouper Database
+
   grouper_data:
     build: ./grouper_data/
     networks:
@@ -139,7 +148,9 @@ services:
     ports:
      - 3306:3306
     volumes:
-     - grouper_data:/var/lib/mysql  
+     - grouper_data:/var/lib/mysql
+
+  # Build and configure LDAP server
 
   directory:
     build: ./directory/
@@ -150,6 +161,8 @@ services:
     volumes:
      - ldap:/var/lib/dirsrv
 
+  # Build and configure Workbench Systems of Record
+
   sources:
     build: ./sources/
     ports:
@@ -159,6 +172,8 @@ services:
     volumes:
      - source_data:/var/lib/mysql
 
+  # Build and configure Workbench Provisioning Targets
+
   targets:
     build: ./targets/
     ports:
@@ -167,6 +182,8 @@ services:
      - net
     volumes:
      - target_data:/var/lib/mysql
+
+  # Build and configure midPoint Database
 
   midpoint_data:
     image: tier/mariadb:mariadb10
@@ -181,6 +198,8 @@ services:
      - midpoint_data:/var/lib/mysqlmounted
     environment:
      - CREATE_NEW_DATABASE=if_needed
+
+  # Build and configure midPoint Server
 
   midpoint_server:
     build: ./midpoint_server/
@@ -239,6 +258,8 @@ services:
        source: ./configs-and-secrets/midpoint/httpd/host-cert.pem
        target: /etc/pki/tls/certs/cachain.pem
 
+  # Build and configure Shibboleth IdP
+
   idp:
     build: ./idp/
     depends_on:
@@ -251,6 +272,8 @@ services:
      - net
     ports:
      - 443:443
+
+  # Build and configure RabbitMQ
 
   mq:
     build: ./mq/
@@ -265,7 +288,7 @@ services:
      - mq:/var/lib/rabbitmq
 
 networks:
-  net:    
+  net:
     driver: bridge
 
 secrets:
@@ -284,7 +307,9 @@ secrets:
     file: ./configs-and-secrets/grouper/application/grouper-loader.properties
   subject.properties:
     file: ./configs-and-secrets/grouper/application/subject.properties
-# midPoint
+
+# Set up midPoint certs and passwords
+
   mp_host-key.pem:
     file: ./configs-and-secrets/midpoint/httpd/host-key.pem
   mp_sp-signing-key.pem:
@@ -294,8 +319,10 @@ secrets:
   mp_database_password.txt:
     file: ./configs-and-secrets/midpoint/application/database_password.txt
   mp_keystore_password.txt:
-    file: ./configs-and-secrets/midpoint/application/keystore_password.txt    
-    
+    file: ./configs-and-secrets/midpoint/application/keystore_password.txt
+
+# Establish volumes for component databases
+
 volumes:
   grouper_data:
   source_data:
