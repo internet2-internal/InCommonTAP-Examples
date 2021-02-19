@@ -94,6 +94,7 @@
         -->
         
         <MetadataProvider type="XML" validate="true" path="idp-metadata.xml"/>
+		<MetadataProvider type="XML" validate="true" path="idp-athena-metadata.xml"/>
 
         <!-- Map to extract attributes from SAML assertions. -->
         <AttributeExtractor type="XML" validate="true" reloadChanges="false" path="attribute-map.xml"/>

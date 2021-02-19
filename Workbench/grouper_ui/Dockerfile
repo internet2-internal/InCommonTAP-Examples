@@ -8,7 +8,7 @@ ENV GROUPER_UI_CONFIGURATION_EDITOR_SOURCEIPADDRESSES='0.0.0.0/0'
 
 RUN yum -y update
 
-COPY container_files/shibboleth/idp-metadata.xml /etc/shibboleth/
+COPY container_files/shibboleth/ /etc/shibboleth/
 
 COPY container_files/system/setservername.sh /usr/local/bin/
 RUN chmod 755 /usr/local/bin/setservername.sh

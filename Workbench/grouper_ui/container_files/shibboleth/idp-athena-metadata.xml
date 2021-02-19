@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:mdui="urn:oasis:names:tc:SAML:metadata:ui" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="https://workbench-incommon.proxy.cirrusidentity.com/idp">
+  <md:IDPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+    <md:Extensions>
+      <mdui:UIInfo xmlns:mdui="urn:oasis:names:tc:SAML:metadata:ui">
+        <mdui:DisplayName xml:lang="en">CSP Workbench Proxy Authentication Proxy</mdui:DisplayName>
+      </mdui:UIInfo>
+    </md:Extensions>
+    <md:KeyDescriptor use="signing">
+      <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+        <ds:X509Data>
+          <ds:X509Certificate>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</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:KeyDescriptor use="encryption">
+      <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+        <ds:X509Data>
+          <ds:X509Certificate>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</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:transient</md:NameIDFormat>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://workbench-incommon.proxy.cirrusidentity.com/saml2/idp/SSOService.php"/>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://workbench-incommon.proxy.cirrusidentity.com/saml2/idp/SSOService.php"/>
+  </md:IDPSSODescriptor>
+  <md:Organization>
+    <md:OrganizationName xml:lang="en">CSP Workbench Proxy</md:OrganizationName>
+    <md:OrganizationDisplayName xml:lang="en">CSP Workbench Proxy</md:OrganizationDisplayName>
+    <md:OrganizationURL xml:lang="en">https://test.workbench.incommon.org</md:OrganizationURL>
+  </md:Organization>
+  <md:ContactPerson contactType="technical">
+    <md:GivenName>Administrator</md:GivenName>
+    <md:EmailAddress>support@cirrusidentity.com</md:EmailAddress>
+  </md:ContactPerson>
+</md:EntityDescriptor>
