@@ -18,7 +18,7 @@ userPassword: password
 description: LDAP administrator
 
 
-dn: uid=banderson@athena-institute.org,ou=People,dc=internet2,dc=edu
+dn: uid=banderson@athena-institute.net,ou=People,dc=internet2,dc=edu
 objectClass: eduPerson
 objectClass: inetOrgPerson
 objectClass: organizationalPerson
@@ -54,13 +54,14 @@ dn: cn=users,ou=Groups,dc=internet2,dc=edu
 objectClass: groupOfUniqueNames
 objectClass: top
 uniqueMember: uid=banderson,ou=People,dc=internet2,dc=edu
+uniqueMember: uid=banderson@athena-institute.net,ou=People,dc=internet2,dc=edu
 cn: users
 
 dn: cn=sysadmingroup,ou=midpoint,ou=Groups,dc=internet2,dc=edu
 objectClass: groupOfUniqueNames
 objectClass: top
 uniqueMember: uid=banderson,ou=People,dc=internet2,dc=edu
-uniqueMember: uid=banderson@athena-institute.org,ou=People,dc=internet2,dc=edu
+uniqueMember: uid=banderson@athena-institute.net,ou=People,dc=internet2,dc=edu
 cn: sysadmingroup
 
 dn: ou=Guests,dc=internet2,dc=edu
