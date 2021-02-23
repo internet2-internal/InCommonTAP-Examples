@@ -86,4 +86,7 @@ def cs = GroupFinder.findByName(gs, "app:cs", true)
 gs = GrouperSession.startRootSession()
 addGroups(gs, StemFinder.findByName(gs, 'ref:course'), cs, /CS.*/)
 
+addMember("etc:sysadmingroup", "banderson@athena-institute.net")
+addMember("etc:sysadmingroup", "banderson")
+
 System.out.println("************** initialize.gsh done.")
