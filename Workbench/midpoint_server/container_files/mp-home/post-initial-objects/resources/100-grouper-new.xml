@@ -304,7 +304,6 @@
 
             <attribute>
                 <ref>ri:members</ref>
-                <fetchStrategy>explicit</fetchStrategy>
             </attribute>
 
             <correlation>
